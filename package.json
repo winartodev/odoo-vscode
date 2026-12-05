@@ -1,9 +1,9 @@
 {
-  "name": "odoo",
-  "displayName": "Odoo",
+  "name": "odoo-enhance",
+  "displayName": "Odoo Enhance",
   "description": "Language Server for Odoo projects",
   "version": "1.6.2",
-  "publisher": "Odoo",
+  "publisher": "winartodev",
   "repository": {
     "type": "git",
     "url": "https://github.com/odoo/odoo-vscode"
@@ -40,79 +40,79 @@
     ],
     "commands": [
       {
-        "command": "odoo.clickStatusBar",
+        "command": "odooEnhance.clickStatusBar",
         "title": "Change Configuration",
-        "category": "Odoo"
+        "category": "Odoo Enhance"
       },
       {
-        "command": "odoo.openWelcomeView",
+        "command": "odooEnhance.openWelcomeView",
         "title": "Open the Welcome page",
-        "category": "Odoo"
+        "category": "Odoo Enhance"
       },
       {
-        "command": "odoo.openChangelogView",
+        "command": "odooEnhance.openChangelogView",
         "title": "Open the Changelog page",
-        "category": "Odoo"
+        "category": "Odoo Enhance"
       },
       {
-        "command": "odoo.clearState",
+        "command": "odooEnhance.clearState",
         "title": "Wipe the extension's state storage (!!!THIS ACTION IS IRREVERSIBLE!!!)",
-        "category": "Odoo"
+        "category": "Odoo Enhance"
       },
       {
-        "command": "odoo.testCrashMessage",
+        "command": "odooEnhance.testCrashMessage",
         "title": "Open the crash notification",
-        "category": "Odoo"
+        "category": "Odoo Enhance"
       },
       {
-        "command": "odoo.disablePythonLanguageServerCommand",
+        "command": "odooEnhance.disablePythonLanguageServerCommand",
         "title": "Set Python extension LanugageServer to None (Does nothing if python extension is not active)",
-        "category": "Odoo"
+        "category": "Odoo Enhance"
       },
       {
-        "command": "odoo.disableJsLanguageServerCommand",
+        "command": "odooEnhance.disableJsLanguageServerCommand",
         "title": "Disable built-in JavaScript/TypeScript language features (validation and suggestions)",
-        "category": "Odoo"
+        "category": "Odoo Enhance"
       },
       {
-        "command": "odoo.restartServer",
+        "command": "odooEnhance.restartServer",
         "title": "Restart Language Server",
-        "category": "Odoo"
+        "category": "Odoo Enhance"
       },
       {
-        "command": "odoo.showServerConfig",
+        "command": "odooEnhance.showServerConfig",
         "title": "Show Server Configuration (TOML/JSON)",
-        "category": "Odoo"
+        "category": "Odoo Enhance"
       }
     ],
     "views": {},
     "menus": {
       "commandPalette": [
         {
-          "command": "odoo.testCrashMessage",
+          "command": "odooEnhance.testCrashMessage",
           "title": "Open the crash notification",
-          "category": "Odoo",
-          "when": "odoo.showCrashNotificationCommand"
+          "category": "Odoo Enhance",
+          "when": "odooEnhance.showCrashNotificationCommand"
         }
       ]
     },
     "configuration": {
       "type": "object",
-      "title": "Odoo",
+      "title": "Odoo Enhance",
       "properties": {
-        "Odoo.disablePythonLanguageServerPopup": {
+        "OdooEnhance.disablePythonLanguageServerPopup": {
           "scope": "window",
           "type": "boolean",
           "default": false,
           "markdownDescription": "Set LanguageServer setting on Python extension to None on workspace level after user input (Does nothing if python extension is not active or already set to `None`)"
         },
-        "Odoo.disableJsLanguageServerPopup": {
+        "OdooEnhance.disableJsLanguageServerPopup": {
           "scope": "window",
           "type": "boolean",
           "default": false,
           "markdownDescription": "Suppress the popup asking to disable built-in JavaScript/TypeScript language features when Odoo's server is active"
         },
-        "Odoo.serverLogLevel": {
+        "OdooEnhance.serverLogLevel": {
           "scope": "window",
           "type": "string",
           "enum": [
@@ -125,7 +125,7 @@
           "default": "info",
           "description": "Filter logs saved to file by the server. Does not impact log displayed in the output window"
         },
-        "odooServer.trace.server": {
+        "odooEnhanceServer.trace.server": {
           "scope": "window",
           "type": "string",
           "enum": [
@@ -136,12 +136,12 @@
           "default": "off",
           "description": "Traces the communication between VS Code and the language server."
         },
-        "Odoo.selectedProfile": {
+        "OdooEnhance.selectedProfile": {
           "scope": "window",
           "type": "string",
           "description": "Profile active in this workspace"
         },
-        "Odoo.serverConfigPath": {
+        "OdooEnhance.serverConfigPath": {
           "scope": "window",
           "type": "string",
           "default": "",

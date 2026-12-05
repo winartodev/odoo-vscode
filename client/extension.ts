@@ -72,8 +72,8 @@ function getClientOptions(): LanguageClientOptions {
 function validateState(context: ExtensionContext) {
     try {
         let globalState = context.globalState
-        let stateVersion = globalState.get('Odoo.stateVersion', false)
-        if (!stateVersion || stateVersion != stateInit['Odoo.stateVersion']) {
+        let stateVersion = globalState.get('OdooEnhance.stateVersion', false)
+        if (!stateVersion || stateVersion != stateInit['OdooEnhance.stateVersion']) {
             for (let key of Object.keys(stateInit)) {
                 let state = globalState.get(key, null)
                 let versionState = stateInit[key]
@@ -83,7 +83,7 @@ function validateState(context: ExtensionContext) {
                 else {
                     let updates = false
                     let configurations = {}
-                    if (key === 'Odoo.configurations' && Object.keys(state).length > 0) {
+                    if (key === 'OdooEnhance.configurations' && Object.keys(state).length > 0) {
                         for (let configId of Object.keys(state)) {
                             let config = state[configId]
                             let configStruct = getConfigurationStructure()
@@ -100,7 +100,7 @@ function validateState(context: ExtensionContext) {
                             }
                         }
                     }
-                    if (updates && key === 'Odoo.configurations') {
+                    if (updates && key === 'OdooEnhance.configurations') {
                         workspace.getConfiguration().update(key, configurations, ConfigurationTarget.Global)
                     }else if (updates) {
                         globalState.update(key, configurations)
@@ -108,7 +108,7 @@ function validateState(context: ExtensionContext) {
                 }
 
             }
-            globalState.update('Odoo.stateVersion', stateInit['Odoo.stateVersion'])
+            globalState.update('OdooEnhance.stateVersion', stateInit['OdooEnhance.stateVersion'])
         }
 
     }
@@ -121,9 +121,9 @@ function validateState(context: ExtensionContext) {
 function setMissingStateVariables(context: ExtensionContext) {
     const globalStateKeys = context.globalState.keys();
     let globalVariables = new Map<string, any>([
-        ["Odoo.nextConfigId", stateInit["Odoo.nextConfigId"]],
-        ["Odoo.stateVersion", stateInit["Odoo.stateVersion"]],
-        ["Odoo.lastRecordedVersion", context.extension.packageJSON.version],
+        ["OdooEnhance.nextConfigId", stateInit["OdooEnhance.nextConfigId"]],
+        ["OdooEnhance.stateVersion", stateInit["OdooEnhance.stateVersion"]],
+        ["OdooEnhance.lastRecordedVersion", context.extension.packageJSON.version],
     ]);
 
     for (let key of globalVariables.keys()) {
@@ -136,7 +136,7 @@ function setMissingStateVariables(context: ExtensionContext) {
 
 function isExtensionUpdated(context: ExtensionContext) {
     const currentSemVer = semver.parse(context.extension.packageJSON.version);
-    const lastRecordedSemVer = semver.parse(context.globalState.get("Odoo.lastRecordedVersion", ""));
+    const lastRecordedSemVer = semver.parse(context.globalState.get("OdooEnhance.lastRecordedVersion", ""));
 
     if (currentSemVer > lastRecordedSemVer) return true;
     return false;
@@ -161,7 +161,7 @@ async function displayUpdatedNotification(context: ExtensionContext) {
 }
 
 function updateLastRecordedVersion(context: ExtensionContext) {
-    context.globalState.update("Odoo.lastRecordedVersion", context.extension.packageJSON.version);
+    context.globalState.update("OdooEnhance.lastRecordedVersion", context.extension.packageJSON.version);
 }
 
 function startLangServerTCP(addr: number,
@@ -184,8 +184,8 @@ function startLangServerTCP(addr: number,
     clientOptions.outputChannel = outputChannel;
 
     return new SafeLanguageClient(
-        'odooServer',
-        `Odoo Server`,
+        'odooEnhanceServer',
+        `Odoo Enhance Server`,
         serverOptions,
         clientOptions
     );
@@ -205,11 +205,11 @@ function startLangServer(
     const clientOptions: LanguageClientOptions = getClientOptions();
     clientOptions.outputChannel = outputChannel;
 
-    return new SafeLanguageClient('odooServer', 'Odoo Server', serverOptions, clientOptions);
+    return new SafeLanguageClient('odooEnhanceServer', 'Odoo Enhance Server', serverOptions, clientOptions);
 }
 
-const RESTART_COMMAND_MD = `[$(list-unordered) Show all configurations](command:odoo.showServerConfig "Show all configurations")\n
-[$(debug-restart) Reload Server and Configuration](command:odoo.restartServer "Reload Server and Configuration")`;
+const RESTART_COMMAND_MD = `[$(list-unordered) Show all configurations](command:odooEnhance.showServerConfig "Show all configurations")\n
+[$(debug-restart) Reload Server and Configuration](command:odooEnhance.restartServer "Reload Server and Configuration")`;
 
 // Diagnostic messages embed user-controlled config values (paths, rejected
 // values); escape Markdown syntax before it reaches the trusted tooltip so a
@@ -313,11 +313,11 @@ async function setStatusConfig(context: ExtensionContext) {
     }
     tooltipMd += RESTART_COMMAND_MD;
     global.STATUS_BAR.tooltip = new MarkdownString(tooltipMd, true);
-    global.STATUS_BAR.tooltip.isTrusted = {enabledCommands: ["odoo.restartServer", "odoo.showServerConfig"]};
+    global.STATUS_BAR.tooltip.isTrusted = {enabledCommands: ["odooEnhance.restartServer", "odooEnhance.showServerConfig"]};
 }
 async function changeSelectedConfig(context: ExtensionContext, configName: string) {
   try {
-    await workspace.getConfiguration().update("Odoo.selectedProfile", configName, ConfigurationTarget.Workspace);
+    await workspace.getConfiguration().update("OdooEnhance.selectedProfile", configName, ConfigurationTarget.Workspace);
     return true;
   } catch (err) {
     window.showErrorMessage(`Failed to change configuration: ${err}`);
@@ -386,25 +386,25 @@ async function displayCrashMessage(context: ExtensionContext, crashInfo: string,
 async function initLanguageServerClient(context: ExtensionContext, outputChannel: OutputChannel, autoStart = false) {
     let client : SafeLanguageClient;
     try {
-        if (!workspace.getConfiguration().get("Odoo.disablePythonLanguageServerPopup", false)){
+        if (!workspace.getConfiguration().get("OdooEnhance.disablePythonLanguageServerPopup", false)){
             displayDisablePythonLSMessage();
         }
 
         global.SERVER_PID = 0;
-        let serverPath = "./odoo_ls_server.exe";
+        let serverPath = "./odoo_ls_server_enhance.exe";
         if (process.platform !== 'win32') {
-            serverPath = "./odoo_ls_server"
+            serverPath = "./odoo_ls_server_enhance"
         }
 
         if (context.extensionMode === ExtensionMode.Development) {
             // Development - Run the server manually
-            await commands.executeCommand('setContext', 'odoo.showCrashNotificationCommand', true);
+            await commands.executeCommand('setContext', 'odooEnhance.showCrashNotificationCommand', true);
             client = startLangServerTCP(2087, outputChannel);
         } else {
             // Production - Client is going to run the server (for use within `.vsix` package)
             const cwd = path.join(__dirname, "..", "..");
-            let log_level = String(workspace.getConfiguration().get("Odoo.serverLogLevel"));
-            let config_path_result = workspace.getConfiguration().get("Odoo.serverConfigPath");
+            let log_level = String(workspace.getConfiguration().get("OdooEnhance.serverLogLevel"));
+            let config_path_result = workspace.getConfiguration().get("OdooEnhance.serverConfigPath");
             let config_path: string = config_path_result === undefined ? "" : config_path_result as string;
             let args = ["--log-level", log_level];
             if (config_path.trim() !== "") {
@@ -435,7 +435,7 @@ async function initLanguageServerClient(context: ExtensionContext, outputChannel
                 CONFIG_HTML_MAP = payload.html || {};
                 CONFIG_FILE = payload.configFile;
                 global.CONFIG_RELOAD_DIAGNOSTICS = payload.diagnostics ?? [];
-                const selected = workspace.getConfiguration().get("Odoo.selectedProfile") as string;
+                const selected = workspace.getConfiguration().get("OdooEnhance.selectedProfile") as string;
                 if (selected === "Disabled" ){
                     // Stop the client if the selected profile is "Disabled"
                     // We already got the configurations
@@ -521,7 +521,7 @@ function deleteOldFiles(context: ExtensionContext) {
 
 async function initStatusBar(context: ExtensionContext): Promise<void> {
     global.STATUS_BAR = window.createStatusBarItem(StatusBarAlignment.Left, 100);
-    global.STATUS_BAR.command = "odoo.clickStatusBar";
+    global.STATUS_BAR.command = "odooEnhance.clickStatusBar";
     context.subscriptions.push(global.STATUS_BAR);
     await setStatusConfig(context);
     global.STATUS_BAR.show();
@@ -553,7 +553,7 @@ async function initializeSubscriptions(context: ExtensionContext): Promise<void>
                 if (!global.IS_PYTHON_EXTENSION_READY){
                     onDidChangePythonInterpreterEvent.fire(null);
                 }
-                const selected = workspace.getConfiguration().get("Odoo.selectedProfile") as string;
+                const selected = workspace.getConfiguration().get("OdooEnhance.selectedProfile") as string;
                 if (selected === "Disabled") {
                     await setStatusConfig(context);
                     return;
@@ -567,16 +567,16 @@ async function initializeSubscriptions(context: ExtensionContext): Promise<void>
                     await client.start();
                 }
                 await setStatusConfig(context);
-                if (event.affectsConfiguration("Odoo.disablePythonLanguageServerPopup") && !workspace.getConfiguration().get("Odoo.disablePythonLanguageServerPopup", false)){
+                if (event.affectsConfiguration("OdooEnhance.disablePythonLanguageServerPopup") && !workspace.getConfiguration().get("OdooEnhance.disablePythonLanguageServerPopup", false)){
                     displayDisablePythonLSMessage()
                 }
-                if (event.affectsConfiguration("Odoo.disableJsLanguageServerPopup") && !workspace.getConfiguration().get("Odoo.disableJsLanguageServerPopup", false)){
+                if (event.affectsConfiguration("OdooEnhance.disableJsLanguageServerPopup") && !workspace.getConfiguration().get("OdooEnhance.disableJsLanguageServerPopup", false)){
                     displayDisableJsLSMessage();
                 }
                // Restart LS client if log_level or config_path changes
                if (
-                   event.affectsConfiguration("Odoo.serverLogLevel") ||
-                   event.affectsConfiguration("Odoo.serverConfigPath")
+                   event.affectsConfiguration("OdooEnhance.serverLogLevel") ||
+                   event.affectsConfiguration("OdooEnhance.serverConfigPath")
                ) {
                    await stopClient();
                    global.LSCLIENT = await initLanguageServerClient(context, global.OUTPUT_CHANNEL);
@@ -593,16 +593,16 @@ async function initializeSubscriptions(context: ExtensionContext): Promise<void>
 
 
         // COMMANDS
-        commands.registerCommand("odoo.openWelcomeView", async () => {
+        commands.registerCommand("odooEnhance.openWelcomeView", async () => {
             try {
                 WelcomeWebView.render(context);
             }
             catch (error) {
                 global.LSCLIENT.error(error)
-                await displayCrashMessage(context, error, global.SERVER_PID, 'odoo.openWelcomeView')
+                await displayCrashMessage(context, error, global.SERVER_PID, 'odooEnhance.openWelcomeView')
             }
         }),
-        commands.registerCommand("odoo.clearState", async () => {
+        commands.registerCommand("odooEnhance.clearState", async () => {
             try {
                 for (let key of context.globalState.keys()) {
                     global.LSCLIENT.info(`Wiping ${key} from global storage.`);
@@ -617,30 +617,30 @@ async function initializeSubscriptions(context: ExtensionContext): Promise<void>
             }
             catch (error) {
                 global.LSCLIENT.error(error);
-                await displayCrashMessage(context, error, global.SERVER_PID, 'odoo.clearState');
+                await displayCrashMessage(context, error, global.SERVER_PID, 'odooEnhance.clearState');
             }
         }),
-        commands.registerCommand("odoo.openChangelogView", () => {
+        commands.registerCommand("odooEnhance.openChangelogView", () => {
             ChangelogWebview.render(context);
         }),
-        commands.registerCommand('odoo.clickStatusBar', async () => {
+        commands.registerCommand('odooEnhance.clickStatusBar', async () => {
             await showConfigProfileQuickPick(context);
         }),
         commands.registerCommand(
-            "odoo.disablePythonLanguageServerCommand", setPythonLSNone
+            "odooEnhance.disablePythonLanguageServerCommand", setPythonLSNone
             ),
         commands.registerCommand(
-            "odoo.disableJsLanguageServerCommand", showJsExtensionToDisable
+            "odooEnhance.disableJsLanguageServerCommand", showJsExtensionToDisable
             ),
         commands.registerCommand(
-            "odoo.restartServer", async () => {
+            "odooEnhance.restartServer", async () => {
                 await restartClient();
                 global.CONFIG_RELOAD_DIAGNOSTICS = [];
                 global.ASYNC_DIAGNOSTICS = [];
                 global.LOADING_STATUS = "READY";
                 await setStatusConfig(context);
         }),
-        commands.registerCommand("odoo.showServerConfig", async () => {
+        commands.registerCommand("odooEnhance.showServerConfig", async () => {
             showConfigPreview("__all__");
         }),
     );
@@ -648,7 +648,7 @@ async function initializeSubscriptions(context: ExtensionContext): Promise<void>
     if (context.extensionMode === ExtensionMode.Development) {
         context.subscriptions.push(
             commands.registerCommand(
-                "odoo.testCrashMessage", async () => {
+                "odooEnhance.testCrashMessage", async () => {
                     await displayCrashMessage(context, "Test crash message", global.SERVER_PID);
                 }
             )
@@ -758,7 +758,7 @@ function handleMigration(context){
 
 export function getCurrentConfigEntry(context: ExtensionContext): any | undefined {
     if (!CONFIG_FILE || !CONFIG_FILE.config) return undefined;
-    const selected = workspace.getConfiguration().get("Odoo.selectedProfile") as string;
+    const selected = workspace.getConfiguration().get("OdooEnhance.selectedProfile") as string;
     const configName = selected && selected !== "" ? selected : "default";
     return CONFIG_FILE.config.find((c: any) => c.name === configName);
 }
@@ -781,7 +781,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
         global.ASYNC_DIAGNOSTICS = [];
         global.IS_JS_LS_RUNNING = false;
         checkCompromisedDependencies(context);
-        global.OUTPUT_CHANNEL = window.createOutputChannel('Odoo', 'python');
+        global.OUTPUT_CHANNEL = window.createOutputChannel('Odoo Enhance', 'python');
         global.LSCLIENT = await initLanguageServerClient(context, global.OUTPUT_CHANNEL);
         // Initialize some settings on the extension's launch if they're missing from the state.
         setMissingStateVariables(context);
@@ -793,9 +793,9 @@ export async function activate(context: ExtensionContext): Promise<void> {
         await initializeSubscriptions(context);
         await initializeCSVSemanticTokenProvider(context);
 
-        switch (context.globalState.get('Odoo.displayWelcomeView', null)) {
+        switch (context.globalState.get('OdooEnhance.displayWelcomeView', null)) {
             case null:
-                context.globalState.update('Odoo.displayWelcomeView', true);
+                context.globalState.update('OdooEnhance.displayWelcomeView', true);
                 WelcomeWebView.render(context);
                 break;
             case true:
@@ -815,7 +815,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
         await global.LSCLIENT.start();
     }
     catch (error) {
-        displayCrashMessage(context, error, global.SERVER_PID, 'odoo.activate');
+        displayCrashMessage(context, error, global.SERVER_PID, 'odooEnhance.activate');
         global.LSCLIENT?.error(error);
     }
 }
@@ -917,7 +917,7 @@ async function displayDisablePythonLSMessage() {
                 await setPythonLSNone();
                 break;
             case "Don't Show again":
-                await workspace.getConfiguration().update("Odoo.disablePythonLanguageServerPopup", true, ConfigurationTarget.Global)
+                await workspace.getConfiguration().update("OdooEnhance.disablePythonLanguageServerPopup", true, ConfigurationTarget.Global)
         }
     });
 }
@@ -926,7 +926,7 @@ async function displayDisableJsLSMessage() {
     if (!global.IS_JS_LS_RUNNING) {
         return;
     }
-    if (workspace.getConfiguration().get("Odoo.disableJsLanguageServerPopup", false)) {
+    if (workspace.getConfiguration().get("OdooEnhance.disableJsLanguageServerPopup", false)) {
         return;
     }
     if (isJsLSAlreadyDisabled()) {
@@ -943,7 +943,7 @@ async function displayDisableJsLSMessage() {
                 await showJsExtensionToDisable();
                 break;
             case "Don't Show again":
-                await workspace.getConfiguration().update("Odoo.disableJsLanguageServerPopup", true, ConfigurationTarget.Global);
+                await workspace.getConfiguration().update("OdooEnhance.disableJsLanguageServerPopup", true, ConfigurationTarget.Global);
                 break;
         }
     });

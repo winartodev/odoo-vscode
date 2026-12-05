@@ -1,8 +1,8 @@
 export const STATE_VERSION = 100
 
 export const stateInit = {
-    "Odoo.nextConfigId": 0,
-    "Odoo.stateVersion": STATE_VERSION,
+    "OdooEnhance.nextConfigId": 0,
+    "OdooEnhance.stateVersion": STATE_VERSION,
 }
 
 export function getConfigurationStructure(id: number = 0) {

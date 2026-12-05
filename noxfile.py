@@ -21,15 +21,15 @@ def build_specific_target(session: nox.Session, target: str, debug: bool) -> Non
     status = "debug" if debug else "release"
     print(f"Building {target} package in {status} mode")
     rust_target = "unknown"
-    file_name = "odoo_ls_server"
+    file_name = "odoo_ls_server_enhance"
     take_pdb = False
     if target == "win32-x64":
         rust_target = "x86_64-pc-windows-msvc"
-        file_name = "odoo_ls_server.exe"
+        file_name = "odoo_ls_server_enhance.exe"
         take_pdb = True
     elif target == "win32-arm64":
         rust_target = "aarch64-pc-windows-msvc"
-        file_name = "odoo_ls_server.exe"
+        file_name = "odoo_ls_server_enhance.exe"
         take_pdb = True
     elif target == "linux-x64":
         rust_target = "x86_64-unknown-linux-gnu"
@@ -47,17 +47,17 @@ def build_specific_target(session: nox.Session, target: str, debug: bool) -> Non
         print(f"Unknown target: {target}")
         return
     if not Path(f"../odoo-ls/server/target/{rust_target}/release/{file_name}").is_file():
-        print(f"Unable to find odoo_ls_server binary for {target}, please build the server first.")
+        print(f"Unable to find odoo_ls_server_enhance binary for {target}, please build the server first.")
         return
     session.run("cp", f"../odoo-ls/server/target/{rust_target}/release/{file_name}", file_name, external=True)
     if take_pdb:
-        if Path(f"../odoo-ls/server/target/{rust_target}/release/odoo_ls_server.pdb").is_file():
-            session.run("cp", f"../odoo-ls/server/target/{rust_target}/release/odoo_ls_server.pdb", "odoo_ls_server.pdb", external=True)
+        if Path(f"../odoo-ls/server/target/{rust_target}/release/odoo_ls_server_enhance.pdb").is_file():
+            session.run("cp", f"../odoo-ls/server/target/{rust_target}/release/odoo_ls_server_enhance.pdb", "odoo_ls_server_enhance.pdb", external=True)
         else:
-            print(f"Unable to find odoo_ls_server.pdb for {target}, please build the server first.")
+            print(f"Unable to find odoo_ls_server_enhance.pdb for {target}, please build the server first.")
             return
     if take_pdb:
-        session.run("zip", f"build/{session.posargs[0]}/odoo-{target}-{session.posargs[0]}.zip", file_name, "odoo_ls_server.pdb", external=True)
+        session.run("zip", f"build/{session.posargs[0]}/odoo-{target}-{session.posargs[0]}.zip", file_name, "odoo_ls_server_enhance.pdb", external=True)
     else:
         session.run("zip", f"build/{session.posargs[0]}/odoo-{target}-{session.posargs[0]}.zip", file_name, external=True)
     if debug:
@@ -66,7 +66,7 @@ def build_specific_target(session: nox.Session, target: str, debug: bool) -> Non
         session.run("vsce", "package", "--target", target, external=True)
     session.run("rm", "-r", file_name, external=True)
     if take_pdb:
-        session.run("rm", "-r", "odoo_ls_server.pdb", external=True)
+        session.run("rm", "-r", "odoo_ls_server_enhance.pdb", external=True)
     print(f"Finished building {target} package")
 
 def get_targets(session: nox.Session) -> List[str]:

@@ -82,7 +82,7 @@ export class WelcomeWebView {
         const alertFile = fs.readFileSync(alertPath.fsPath, 'utf-8');
         const styleUri = getUri(webview, extensionUri, ["client", "views", "welcome", "style.css"]);
         const mainUri = getUri(webview, extensionUri, ["client", "views", "welcome", "welcomeWebView.js"]);
-        const defaultState = this._context.globalState.get('Odoo.displayWelcomeView', false);
+        const defaultState = this._context.globalState.get('OdooEnhance.displayWelcomeView', false);
         const nonce = getNonce();
 
         if (this._context.extension.packageJSON.version.includes("alpha") || this._context.extension.packageJSON.version.includes("beta") ||
@@ -124,7 +124,7 @@ export class WelcomeWebView {
             const toggled = message.toggled;
             switch (command) {
             case "changeWelcomeDisplayValue":
-                context.globalState.update('Odoo.displayWelcomeView', toggled);
+                context.globalState.update('OdooEnhance.displayWelcomeView', toggled);
                 return;
             }
         },
