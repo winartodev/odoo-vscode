@@ -1,0 +1,426 @@
+{
+  "scopeName": "odoo.python.sql",
+  "injectionSelector": "L:source.python -comment -string",
+  "patterns": [
+    {
+      "include": "#sql-constraints"
+    },
+    {
+      "include": "#cursor-execute"
+    },
+    {
+      "include": "#constraint-call"
+    }
+  ],
+  "repository": {
+    "sql-string-dq3": {
+      "begin": "\\s*([rRuUbBfF]{0,2})(\"\"\")",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.string.python"
+        },
+        "2": {
+          "name": "punctuation.definition.string.begin.python"
+        }
+      },
+      "end": "(\\2)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.python"
+        }
+      },
+      "contentName": "meta.embedded.block.sql",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.python"
+        },
+        {
+          "match": "%(?:\\([A-Za-z_]\\w*\\))?[sdfrxb%]",
+          "name": "constant.other.placeholder.python"
+        },
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "sql-string-sq3": {
+      "begin": "\\s*([rRuUbBfF]{0,2})(''')",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.string.python"
+        },
+        "2": {
+          "name": "punctuation.definition.string.begin.python"
+        }
+      },
+      "end": "(\\2)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.python"
+        }
+      },
+      "contentName": "meta.embedded.block.sql",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.python"
+        },
+        {
+          "match": "%(?:\\([A-Za-z_]\\w*\\))?[sdfrxb%]",
+          "name": "constant.other.placeholder.python"
+        },
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "sql-string-dq": {
+      "begin": "\\s*([rRuUbBfF]{0,2})(\")",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.string.python"
+        },
+        "2": {
+          "name": "punctuation.definition.string.begin.python"
+        }
+      },
+      "end": "(\\2)|$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.python"
+        }
+      },
+      "contentName": "meta.embedded.block.sql",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.python"
+        },
+        {
+          "match": "%(?:\\([A-Za-z_]\\w*\\))?[sdfrxb%]",
+          "name": "constant.other.placeholder.python"
+        },
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "sql-string-sq": {
+      "begin": "\\s*([rRuUbBfF]{0,2})(')",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.string.python"
+        },
+        "2": {
+          "name": "punctuation.definition.string.begin.python"
+        }
+      },
+      "end": "(\\2)|$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.python"
+        }
+      },
+      "contentName": "meta.embedded.block.sql",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.python"
+        },
+        {
+          "match": "%(?:\\([A-Za-z_]\\w*\\))?[sdfrxb%]",
+          "name": "constant.other.placeholder.python"
+        },
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "comment": {
+      "match": "(#).*$",
+      "name": "comment.line.number-sign.python",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.python"
+        }
+      }
+    },
+    "first-arg-sql": {
+      "patterns": [
+        {
+          "include": "#sql-string-dq3"
+        },
+        {
+          "include": "#sql-string-sq3"
+        },
+        {
+          "include": "#sql-string-dq"
+        },
+        {
+          "include": "#sql-string-sq"
+        },
+        {
+          "include": "#comment"
+        }
+      ]
+    },
+    "cursor-execute": {
+      "begin": "(?<![\\w.])((?:[A-Za-z_]\\w*\\s*\\.\\s*)*(?:_cr|cr|cursor)\\s*\\.\\s*(?:execute|executemany))\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        },
+        "2": {
+          "name": "punctuation.section.arguments.begin.python"
+        }
+      },
+      "end": "(?=[^\\s#])",
+      "applyEndPatternLast": 1,
+      "patterns": [
+        {
+          "include": "#first-arg-sql"
+        }
+      ]
+    },
+    "constraint-call": {
+      "begin": "(?<![\\w.])((?:models\\s*\\.\\s*)?(?:Constraint|UniqueIndex|Index))\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        },
+        "2": {
+          "name": "punctuation.section.arguments.begin.python"
+        }
+      },
+      "end": "(?=[^\\s#])",
+      "applyEndPatternLast": 1,
+      "patterns": [
+        {
+          "include": "#first-arg-sql"
+        }
+      ]
+    },
+    "constraint-tuple-dq3": {
+      "begin": "(\\()\\s*([rRuU]?(?:\"[^\"\\n]*\"|'[^'\\n]*'))\\s*(,)\\s*([rRuUbBfF]{0,2})(\"\"\")",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.parenthesis.begin.python"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.separator.element.python"
+        },
+        "4": {
+          "name": "storage.type.string.python"
+        },
+        "5": {
+          "name": "punctuation.definition.string.begin.python"
+        }
+      },
+      "end": "(\\5)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.python"
+        }
+      },
+      "contentName": "meta.embedded.block.sql",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.python"
+        },
+        {
+          "match": "%(?:\\([A-Za-z_]\\w*\\))?[sdfrxb%]",
+          "name": "constant.other.placeholder.python"
+        },
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "constraint-tuple-sq3": {
+      "begin": "(\\()\\s*([rRuU]?(?:\"[^\"\\n]*\"|'[^'\\n]*'))\\s*(,)\\s*([rRuUbBfF]{0,2})(''')",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.parenthesis.begin.python"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.separator.element.python"
+        },
+        "4": {
+          "name": "storage.type.string.python"
+        },
+        "5": {
+          "name": "punctuation.definition.string.begin.python"
+        }
+      },
+      "end": "(\\5)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.python"
+        }
+      },
+      "contentName": "meta.embedded.block.sql",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.python"
+        },
+        {
+          "match": "%(?:\\([A-Za-z_]\\w*\\))?[sdfrxb%]",
+          "name": "constant.other.placeholder.python"
+        },
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "constraint-tuple-dq": {
+      "begin": "(\\()\\s*([rRuU]?(?:\"[^\"\\n]*\"|'[^'\\n]*'))\\s*(,)\\s*([rRuUbBfF]{0,2})(\")",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.parenthesis.begin.python"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.separator.element.python"
+        },
+        "4": {
+          "name": "storage.type.string.python"
+        },
+        "5": {
+          "name": "punctuation.definition.string.begin.python"
+        }
+      },
+      "end": "(\\5)|$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.python"
+        }
+      },
+      "contentName": "meta.embedded.block.sql",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.python"
+        },
+        {
+          "match": "%(?:\\([A-Za-z_]\\w*\\))?[sdfrxb%]",
+          "name": "constant.other.placeholder.python"
+        },
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "constraint-tuple-sq": {
+      "begin": "(\\()\\s*([rRuU]?(?:\"[^\"\\n]*\"|'[^'\\n]*'))\\s*(,)\\s*([rRuUbBfF]{0,2})(')",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.parenthesis.begin.python"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.separator.element.python"
+        },
+        "4": {
+          "name": "storage.type.string.python"
+        },
+        "5": {
+          "name": "punctuation.definition.string.begin.python"
+        }
+      },
+      "end": "(\\5)|$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.python"
+        }
+      },
+      "contentName": "meta.embedded.block.sql",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.python"
+        },
+        {
+          "match": "%(?:\\([A-Za-z_]\\w*\\))?[sdfrxb%]",
+          "name": "constant.other.placeholder.python"
+        },
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "sql-constraints": {
+      "begin": "^(\\s*_sql_constraints)\\s*(=)\\s*(\\[)",
+      "beginCaptures": {
+        "1": {
+          "name": "variable.other.python"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.python"
+        },
+        "3": {
+          "name": "punctuation.definition.list.begin.python"
+        }
+      },
+      "end": "(\\])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.list.end.python"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#constraint-tuple-dq3"
+        },
+        {
+          "include": "#constraint-tuple-sq3"
+        },
+        {
+          "include": "#constraint-tuple-dq"
+        },
+        {
+          "include": "#constraint-tuple-sq"
+        },
+        {
+          "include": "source.python"
+        }
+      ]
+    }
+  }
+}

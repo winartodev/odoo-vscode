@@ -20,3 +20,23 @@ Re-copy the files from upstream, then re-apply both local changes above.
 Don't re-copy the `contributes.grammars` block in `package.json`: it is deliberately narrower than upstream's. Odoo is plain JavaScript, so `source.jsx`, `source.ts` and `source.tsx` are omitted from `injectTo`.
 
 TODO: upstream `owl-attributes-generic` into `scripts/owl_template_syntax.mjs` so change 2 survives a re-sync on its own.
+
+# Odoo injection grammars
+
+Hand-written for this extension. Root `scopeName`s start with `odoo.`. They are injection grammars: they add highlighting to existing languages and replace nothing. Sample files for manual checks are in `test/`.
+
+| File | scopeName | injectTo | What it highlights |
+| --- | --- | --- | --- |
+| `odoo.python.sql.json` | `odoo.python.sql` | `source.python` | SQL (`source.sql`) in the first string argument of `<x>.cr.execute(`, `executemany(` (also `_cr`, `cursor`), in `models.Constraint(`, `Index(`, `UniqueIndex(`, and in the second element of each tuple in `_sql_constraints = [...]`. `%s` and `%(name)s` get `constant.other.placeholder.python`. |
+| `odoo.manifest.rst.json` | `odoo.manifest.rst` | `source.python` | reStructuredText (built-in `text.restructuredtext`) in triple-quoted `'description'` and `'description_vi_VN'` values. |
+| `odoo.xml.python.json` | `odoo.xml.python` | `text.xml` | Python expressions (`source.python#expression`) in the attributes `domain`, `context`, `attrs`, `eval`, `invisible`, `readonly`, `required`, `column_invisible`, `filter_domain`, `decoration-*`, and in the text of `<attribute name="...">` for those names. |
+
+Known limits (a TextMate grammar only matches text):
+
+1. Any `foo.cr.execute(` / `x.Index(` hit is highlighted, not just Odoo objects.
+2. SQL is injected only when the string opens right after `(` (comments and blank lines in between are fine). A string held in a variable is not highlighted.
+3. In `_sql_constraints`, the tuple's first string must be on the same line as `(`.
+4. Single-line `'description'` values and implicit string concatenation are not highlighted.
+5. f-string `{...}` parts inside SQL are treated as SQL.
+6. The RST rule has no file-name check, so a triple-quoted `'description': """` in any Python file is treated as RST.
+7. An XML attribute value is highlighted as Python even when the element is not an Odoo view. `&quot;` and similar entities are scoped as XML entities, not decoded.

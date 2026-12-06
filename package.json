@@ -16,6 +16,13 @@
     "Linters"
   ],
   "icon": "images/odoo_logo.png",
+  "extensionPack": [
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "redhat.vscode-xml",
+    "cweijan.vscode-database-client2",
+    "tamasfe.even-better-toml"
+  ],
   "activationEvents": [
     "onView:explorer",
     "workspaceContains:**/__manifest__.py",
@@ -186,41 +193,133 @@
     ],
     "semanticTokenScopes": [
       {
-        "language": "python",
         "scopes": {
           "odooModel": ["entity.name.type.class"],
           "odooModule": ["entity.name.namespace"],
-          "odooXmlId": ["entity.name.type.class"],
+          "odooXmlId": ["variable.other.constant"],
           "odooField": ["variable.other.property"],
           "odooMethod": ["entity.name.function.member"]
         }
       }
     ],
     "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "textMateRules": [
+          {
+            "scope": ["keyword.control.import.python"],
+            "settings": { "foreground": "#7EE787", "fontStyle": "bold" }
+          },
+          {
+            "scope": ["variable.parameter.function.language.special.self.python"],
+            "settings": { "foreground": "#FF9DA4", "fontStyle": "italic" }
+          },
+          {
+            "scope": ["entity.name.function.decorator.python", "meta.function.decorator.python"],
+            "settings": { "foreground": "#F2CC60", "fontStyle": "italic" }
+          }
+        ],
+        "[Default Light Modern]": {
+          "textMateRules": [
+          {
+            "scope": ["keyword.control.import.python"],
+            "settings": { "foreground": "#1A7F37", "fontStyle": "bold" }
+          },
+          {
+            "scope": ["variable.parameter.function.language.special.self.python"],
+            "settings": { "foreground": "#BF3989", "fontStyle": "italic" }
+          },
+          {
+            "scope": ["entity.name.function.decorator.python", "meta.function.decorator.python"],
+            "settings": { "foreground": "#8A6500", "fontStyle": "italic" }
+          }
+        ]
+        },
+        "[Default Light+]": {
+          "textMateRules": [
+          {
+            "scope": ["keyword.control.import.python"],
+            "settings": { "foreground": "#1A7F37", "fontStyle": "bold" }
+          },
+          {
+            "scope": ["variable.parameter.function.language.special.self.python"],
+            "settings": { "foreground": "#BF3989", "fontStyle": "italic" }
+          },
+          {
+            "scope": ["entity.name.function.decorator.python", "meta.function.decorator.python"],
+            "settings": { "foreground": "#8A6500", "fontStyle": "italic" }
+          }
+        ]
+        }
+      },
       "editor.semanticTokenColorCustomizations": {
         "rules": {
-          "odooModel:python": { "foreground": "#E5A64B", "fontStyle": "bold" },
-          "odooModule:python": { "foreground": "#4FC9B0", "fontStyle": "bold" },
-          "odooXmlId:python": { "foreground": "#F07178", "fontStyle": "bold" },
-          "odooField:python": { "foreground": "#5FB4F0" },
-          "odooMethod:python": { "foreground": "#D58BEF" }
+          "odooModel": { "foreground": "#FF9E3D", "fontStyle": "bold" },
+          "odooModule": { "foreground": "#A78BFA", "fontStyle": "bold" },
+          "odooXmlId": { "foreground": "#F0647E", "fontStyle": "bold" },
+          "odooField": { "foreground": "#5FB4F0" },
+          "odooMethod": { "foreground": "#C8E65A" }
+        },
+        "[Default Dark Modern]": {
+          "rules": {
+            "odooModel": { "foreground": "#FF9E3D", "fontStyle": "bold" },
+            "odooModule": { "foreground": "#A78BFA", "fontStyle": "bold" },
+            "odooXmlId": { "foreground": "#F0647E", "fontStyle": "bold" },
+            "odooField": { "foreground": "#5FB4F0" },
+            "odooMethod": { "foreground": "#C8E65A" }
+          }
+        },
+        "[Default Dark+]": {
+          "rules": {
+            "odooModel": { "foreground": "#FF9E3D", "fontStyle": "bold" },
+            "odooModule": { "foreground": "#A78BFA", "fontStyle": "bold" },
+            "odooXmlId": { "foreground": "#F0647E", "fontStyle": "bold" },
+            "odooField": { "foreground": "#5FB4F0" },
+            "odooMethod": { "foreground": "#C8E65A" }
+          }
         },
         "[Default Light Modern]": {
           "rules": {
-            "odooModel:python": { "foreground": "#B15C00", "fontStyle": "bold" },
-            "odooModule:python": { "foreground": "#007A6B", "fontStyle": "bold" },
-            "odooXmlId:python": { "foreground": "#C2273D", "fontStyle": "bold" },
-            "odooField:python": { "foreground": "#0B5CAD" },
-            "odooMethod:python": { "foreground": "#8A2BB0" }
+            "odooModel": { "foreground": "#C25B00", "fontStyle": "bold" },
+            "odooModule": { "foreground": "#6A3FD0", "fontStyle": "bold" },
+            "odooXmlId": { "foreground": "#CC2A5E", "fontStyle": "bold" },
+            "odooField": { "foreground": "#0B5CAD" },
+            "odooMethod": { "foreground": "#5F7E00", "fontStyle": "italic" }
           }
         },
         "[Default Light+]": {
           "rules": {
-            "odooModel:python": { "foreground": "#B15C00", "fontStyle": "bold" },
-            "odooModule:python": { "foreground": "#007A6B", "fontStyle": "bold" },
-            "odooXmlId:python": { "foreground": "#C2273D", "fontStyle": "bold" },
-            "odooField:python": { "foreground": "#0B5CAD" },
-            "odooMethod:python": { "foreground": "#8A2BB0" }
+            "odooModel": { "foreground": "#C25B00", "fontStyle": "bold" },
+            "odooModule": { "foreground": "#6A3FD0", "fontStyle": "bold" },
+            "odooXmlId": { "foreground": "#CC2A5E", "fontStyle": "bold" },
+            "odooField": { "foreground": "#0B5CAD" },
+            "odooMethod": { "foreground": "#5F7E00", "fontStyle": "italic" }
+          }
+        },
+        "[Quiet Light]": {
+          "rules": {
+            "odooModel": { "foreground": "#C25B00", "fontStyle": "bold" },
+            "odooModule": { "foreground": "#6A3FD0", "fontStyle": "bold" },
+            "odooXmlId": { "foreground": "#CC2A5E", "fontStyle": "bold" },
+            "odooField": { "foreground": "#0B5CAD" },
+            "odooMethod": { "foreground": "#5F7E00", "fontStyle": "italic" }
+          }
+        },
+        "[Solarized Light]": {
+          "rules": {
+            "odooModel": { "foreground": "#C25B00", "fontStyle": "bold" },
+            "odooModule": { "foreground": "#6A3FD0", "fontStyle": "bold" },
+            "odooXmlId": { "foreground": "#CC2A5E", "fontStyle": "bold" },
+            "odooField": { "foreground": "#0B5CAD" },
+            "odooMethod": { "foreground": "#5F7E00", "fontStyle": "italic" }
+          }
+        },
+        "[Visual Studio Light]": {
+          "rules": {
+            "odooModel": { "foreground": "#C25B00", "fontStyle": "bold" },
+            "odooModule": { "foreground": "#6A3FD0", "fontStyle": "bold" },
+            "odooXmlId": { "foreground": "#CC2A5E", "fontStyle": "bold" },
+            "odooField": { "foreground": "#0B5CAD" },
+            "odooMethod": { "foreground": "#5F7E00", "fontStyle": "italic" }
           }
         }
       }
@@ -256,6 +355,36 @@
         "injectTo": [
           "source.js",
           "text.html"
+        ]
+      },
+      {
+        "scopeName": "odoo.python.sql",
+        "path": "./syntaxes/odoo.python.sql.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.sql": "sql"
+        },
+        "injectTo": [
+          "source.python"
+        ]
+      },
+      {
+        "scopeName": "odoo.manifest.rst",
+        "path": "./syntaxes/odoo.manifest.rst.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.restructuredtext": "restructuredtext"
+        },
+        "injectTo": [
+          "source.python"
+        ]
+      },
+      {
+        "scopeName": "odoo.xml.python",
+        "path": "./syntaxes/odoo.xml.python.json",
+        "embeddedLanguages": {
+          "meta.embedded.expression.python": "python"
+        },
+        "injectTo": [
+          "text.xml"
         ]
       }
     ]

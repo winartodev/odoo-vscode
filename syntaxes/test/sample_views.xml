@@ -1,0 +1,27 @@
+<odoo>
+    <record id="view_sample_form" model="ir.ui.view">
+        <field name="name">sample.form</field>
+        <field name="model">sample.model</field>
+        <field name="arch" type="xml">
+            <form string="Sample">
+                <field name="name" invisible="state == 'draft'" readonly="not active"
+                       domain="[('state', '=', 'draft')]" context="{'default_a': 1}"
+                       decoration-danger="qty &lt; 0"/>
+                <field name="x" attrs="{'invisible': [('state', '=', 'done')]}"/>
+            </form>
+        </field>
+    </record>
+    <record id="view_sample_inherit" model="ir.ui.view">
+        <field name="inherit_id" ref="view_sample_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="invisible">state == 'done'</attribute>
+                <attribute name="string">Not python</attribute>
+                <attribute name="readonly" separator=","/>
+            </xpath>
+        </field>
+    </record>
+    <record id="x" model="res.partner">
+        <field name="parent_id" eval="ref('base.main_company')"/>
+    </record>
+</odoo>

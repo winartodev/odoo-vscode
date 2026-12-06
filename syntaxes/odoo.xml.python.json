@@ -1,0 +1,133 @@
+{
+  "scopeName": "odoo.xml.python",
+  "injectionSelector": "L:text.xml -comment -string",
+  "patterns": [
+    {
+      "include": "#attribute-element"
+    },
+    {
+      "include": "#attr-dq"
+    },
+    {
+      "include": "#attr-sq"
+    }
+  ],
+  "repository": {
+    "attr-dq": {
+      "begin": "(?:^|\\s+)(domain|context|attrs|eval|invisible|readonly|required|column_invisible|filter_domain|decoration-[\\w-]+)\\s*(=)\\s*(\")",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.other.attribute-name.localname.xml"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.xml"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.xml"
+        }
+      },
+      "end": "(\")",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.xml"
+        }
+      },
+      "name": "string.quoted.double.xml",
+      "contentName": "meta.embedded.expression.python",
+      "patterns": [
+        {
+          "match": "&(?:quot|apos|amp|lt|gt|#\\d+|#x[0-9A-Fa-f]+);",
+          "name": "constant.character.entity.xml"
+        },
+        {
+          "include": "source.python#expression"
+        }
+      ]
+    },
+    "attr-sq": {
+      "begin": "(?:^|\\s+)(domain|context|attrs|eval|invisible|readonly|required|column_invisible|filter_domain|decoration-[\\w-]+)\\s*(=)\\s*(')",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.other.attribute-name.localname.xml"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.xml"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.xml"
+        }
+      },
+      "end": "(')",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.xml"
+        }
+      },
+      "name": "string.quoted.single.xml",
+      "contentName": "meta.embedded.expression.python",
+      "patterns": [
+        {
+          "match": "&(?:quot|apos|amp|lt|gt|#\\d+|#x[0-9A-Fa-f]+);",
+          "name": "constant.character.entity.xml"
+        },
+        {
+          "include": "source.python#expression"
+        }
+      ]
+    },
+    "attribute-element": {
+      "begin": "(<)(attribute)(\\s(?:[^>]*?\\s)?name\\s*=\\s*([\"'])(?:domain|context|attrs|eval|invisible|readonly|required|column_invisible|filter_domain|decoration-[\\w-]+)\\4[^>]*?)(?<!/)(>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.xml"
+        },
+        "2": {
+          "name": "entity.name.tag.localname.xml"
+        },
+        "3": {
+          "patterns": [
+            {
+              "match": "([-\\w.:]+)\\s*(=)\\s*(\"[^\"]*\"|'[^']*')",
+              "captures": {
+                "1": {
+                  "name": "entity.other.attribute-name.localname.xml"
+                },
+                "2": {
+                  "name": "punctuation.separator.key-value.xml"
+                },
+                "3": {
+                  "name": "string.quoted.xml"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "name": "punctuation.definition.tag.end.xml"
+        }
+      },
+      "end": "(</)(attribute)(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.xml"
+        },
+        "2": {
+          "name": "entity.name.tag.localname.xml"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.xml"
+        }
+      },
+      "contentName": "meta.embedded.expression.python",
+      "patterns": [
+        {
+          "match": "&(?:quot|apos|amp|lt|gt|#\\d+|#x[0-9A-Fa-f]+);",
+          "name": "constant.character.entity.xml"
+        },
+        {
+          "include": "source.python#expression"
+        }
+      ]
+    }
+  }
+}

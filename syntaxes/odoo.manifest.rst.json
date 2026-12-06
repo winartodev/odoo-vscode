@@ -1,0 +1,80 @@
+{
+  "scopeName": "odoo.manifest.rst",
+  "injectionSelector": "L:source.python -comment -string",
+  "patterns": [
+    {
+      "include": "#description-dq3"
+    },
+    {
+      "include": "#description-sq3"
+    }
+  ],
+  "repository": {
+    "description-dq3": {
+      "begin": "(?<![\\w.])(([\"'])(description(?:_vi_VN)?)\\2)\\s*(:)\\s*([rRuUbBfF]{0,2})(\"\"\")",
+      "beginCaptures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        },
+        "4": {
+          "name": "punctuation.separator.dict.python"
+        },
+        "5": {
+          "name": "storage.type.string.python"
+        },
+        "6": {
+          "name": "punctuation.definition.string.begin.python"
+        }
+      },
+      "end": "(\\6)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.python"
+        }
+      },
+      "contentName": "meta.embedded.block.restructuredtext",
+      "patterns": [
+        {
+          "include": "text.restructuredtext"
+        }
+      ]
+    },
+    "description-sq3": {
+      "begin": "(?<![\\w.])(([\"'])(description(?:_vi_VN)?)\\2)\\s*(:)\\s*([rRuUbBfF]{0,2})(''')",
+      "beginCaptures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        },
+        "4": {
+          "name": "punctuation.separator.dict.python"
+        },
+        "5": {
+          "name": "storage.type.string.python"
+        },
+        "6": {
+          "name": "punctuation.definition.string.begin.python"
+        }
+      },
+      "end": "(\\6)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.python"
+        }
+      },
+      "contentName": "meta.embedded.block.restructuredtext",
+      "patterns": [
+        {
+          "include": "text.restructuredtext"
+        }
+      ]
+    }
+  }
+}
