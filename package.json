@@ -157,6 +157,74 @@
         "url": "https://github.com/odoo/odoo-ls/releases/download/__SCHEMA_VERSION__/config_schema.json"
       }
     ],
+    "semanticTokenTypes": [
+      {
+        "id": "odooModel",
+        "superType": "class",
+        "description": "Name of an Odoo model inside a string, such as 'res.partner'"
+      },
+      {
+        "id": "odooModule",
+        "superType": "namespace",
+        "description": "Name of an Odoo module inside a string"
+      },
+      {
+        "id": "odooXmlId",
+        "superType": "class",
+        "description": "Existing XML ID inside a string, such as 'base.main_company'"
+      },
+      {
+        "id": "odooField",
+        "superType": "property",
+        "description": "Name of an Odoo field inside a string, such as the segments of 'partner_id.name'"
+      },
+      {
+        "id": "odooMethod",
+        "superType": "method",
+        "description": "Name of an Odoo method inside a string, such as compute='_compute_total'"
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "python",
+        "scopes": {
+          "odooModel": ["entity.name.type.class"],
+          "odooModule": ["entity.name.namespace"],
+          "odooXmlId": ["entity.name.type.class"],
+          "odooField": ["variable.other.property"],
+          "odooMethod": ["entity.name.function.member"]
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "editor.semanticTokenColorCustomizations": {
+        "rules": {
+          "odooModel:python": { "foreground": "#E5A64B", "fontStyle": "bold" },
+          "odooModule:python": { "foreground": "#4FC9B0", "fontStyle": "bold" },
+          "odooXmlId:python": { "foreground": "#F07178", "fontStyle": "bold" },
+          "odooField:python": { "foreground": "#5FB4F0" },
+          "odooMethod:python": { "foreground": "#D58BEF" }
+        },
+        "[Default Light Modern]": {
+          "rules": {
+            "odooModel:python": { "foreground": "#B15C00", "fontStyle": "bold" },
+            "odooModule:python": { "foreground": "#007A6B", "fontStyle": "bold" },
+            "odooXmlId:python": { "foreground": "#C2273D", "fontStyle": "bold" },
+            "odooField:python": { "foreground": "#0B5CAD" },
+            "odooMethod:python": { "foreground": "#8A2BB0" }
+          }
+        },
+        "[Default Light+]": {
+          "rules": {
+            "odooModel:python": { "foreground": "#B15C00", "fontStyle": "bold" },
+            "odooModule:python": { "foreground": "#007A6B", "fontStyle": "bold" },
+            "odooXmlId:python": { "foreground": "#C2273D", "fontStyle": "bold" },
+            "odooField:python": { "foreground": "#0B5CAD" },
+            "odooMethod:python": { "foreground": "#8A2BB0" }
+          }
+        }
+      }
+    },
     "grammars": [
       {
         "scopeName": "odoo.owl.template",
