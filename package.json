@@ -1,19 +1,21 @@
 {
   "name": "odoo-enhance",
   "displayName": "Odoo Enhance",
-  "description": "Language Server for Odoo projects",
+  "description": "Language server for Odoo: rename, auto-import, XML and XPath completion, domains, semantic colors and 150+ diagnostics",
   "version": "1.6.2",
   "publisher": "winartodev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/odoo/odoo-vscode"
+    "url": "https://github.com/winartodev/odoo-vscode"
   },
   "engines": {
     "vscode": "^1.125.0"
   },
   "categories": [
+    "Programming Languages",
+    "Linters",
     "Snippets",
-    "Linters"
+    "Other"
   ],
   "icon": "images/odoo_logo.png",
   "extensionPack": [
@@ -194,11 +196,21 @@
     "semanticTokenScopes": [
       {
         "scopes": {
-          "odooModel": ["entity.name.type.class"],
-          "odooModule": ["entity.name.namespace"],
-          "odooXmlId": ["variable.other.constant"],
-          "odooField": ["variable.other.property"],
-          "odooMethod": ["entity.name.function.member"]
+          "odooModel": [
+            "entity.name.type.class"
+          ],
+          "odooModule": [
+            "entity.name.namespace"
+          ],
+          "odooXmlId": [
+            "variable.other.constant"
+          ],
+          "odooField": [
+            "variable.other.property"
+          ],
+          "odooMethod": [
+            "entity.name.function.member"
+          ]
         }
       }
     ],
@@ -206,120 +218,277 @@
       "editor.tokenColorCustomizations": {
         "textMateRules": [
           {
-            "scope": ["keyword.control.import.python"],
-            "settings": { "foreground": "#7EE787", "fontStyle": "bold" }
+            "scope": [
+              "keyword.control.import.python"
+            ],
+            "settings": {
+              "foreground": "#7EE787",
+              "fontStyle": "bold"
+            }
           },
           {
-            "scope": ["variable.parameter.function.language.special.self.python"],
-            "settings": { "foreground": "#FF9DA4", "fontStyle": "italic" }
+            "scope": [
+              "variable.parameter.function.language.special.self.python"
+            ],
+            "settings": {
+              "foreground": "#FF9DA4",
+              "fontStyle": "italic"
+            }
           },
           {
-            "scope": ["entity.name.function.decorator.python", "meta.function.decorator.python"],
-            "settings": { "foreground": "#F2CC60", "fontStyle": "italic" }
+            "scope": [
+              "entity.name.function.decorator.python",
+              "meta.function.decorator.python"
+            ],
+            "settings": {
+              "foreground": "#F2CC60",
+              "fontStyle": "italic"
+            }
           }
         ],
         "[Default Light Modern]": {
           "textMateRules": [
-          {
-            "scope": ["keyword.control.import.python"],
-            "settings": { "foreground": "#1A7F37", "fontStyle": "bold" }
-          },
-          {
-            "scope": ["variable.parameter.function.language.special.self.python"],
-            "settings": { "foreground": "#BF3989", "fontStyle": "italic" }
-          },
-          {
-            "scope": ["entity.name.function.decorator.python", "meta.function.decorator.python"],
-            "settings": { "foreground": "#8A6500", "fontStyle": "italic" }
-          }
-        ]
+            {
+              "scope": [
+                "keyword.control.import.python"
+              ],
+              "settings": {
+                "foreground": "#1A7F37",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "variable.parameter.function.language.special.self.python"
+              ],
+              "settings": {
+                "foreground": "#BF3989",
+                "fontStyle": "italic"
+              }
+            },
+            {
+              "scope": [
+                "entity.name.function.decorator.python",
+                "meta.function.decorator.python"
+              ],
+              "settings": {
+                "foreground": "#8A6500",
+                "fontStyle": "italic"
+              }
+            }
+          ]
         },
         "[Default Light+]": {
           "textMateRules": [
-          {
-            "scope": ["keyword.control.import.python"],
-            "settings": { "foreground": "#1A7F37", "fontStyle": "bold" }
-          },
-          {
-            "scope": ["variable.parameter.function.language.special.self.python"],
-            "settings": { "foreground": "#BF3989", "fontStyle": "italic" }
-          },
-          {
-            "scope": ["entity.name.function.decorator.python", "meta.function.decorator.python"],
-            "settings": { "foreground": "#8A6500", "fontStyle": "italic" }
-          }
-        ]
+            {
+              "scope": [
+                "keyword.control.import.python"
+              ],
+              "settings": {
+                "foreground": "#1A7F37",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "variable.parameter.function.language.special.self.python"
+              ],
+              "settings": {
+                "foreground": "#BF3989",
+                "fontStyle": "italic"
+              }
+            },
+            {
+              "scope": [
+                "entity.name.function.decorator.python",
+                "meta.function.decorator.python"
+              ],
+              "settings": {
+                "foreground": "#8A6500",
+                "fontStyle": "italic"
+              }
+            }
+          ]
         }
       },
       "editor.semanticTokenColorCustomizations": {
         "rules": {
-          "odooModel": { "foreground": "#FF9E3D", "fontStyle": "bold" },
-          "odooModule": { "foreground": "#A78BFA", "fontStyle": "bold" },
-          "odooXmlId": { "foreground": "#F0647E", "fontStyle": "bold" },
-          "odooField": { "foreground": "#5FB4F0" },
-          "odooMethod": { "foreground": "#C8E65A" }
+          "odooModel": {
+            "foreground": "#FF9E3D",
+            "fontStyle": "bold"
+          },
+          "odooModule": {
+            "foreground": "#A78BFA",
+            "fontStyle": "bold"
+          },
+          "odooXmlId": {
+            "foreground": "#F0647E",
+            "fontStyle": "bold"
+          },
+          "odooField": {
+            "foreground": "#5FB4F0"
+          },
+          "odooMethod": {
+            "foreground": "#C8E65A"
+          }
         },
         "[Default Dark Modern]": {
           "rules": {
-            "odooModel": { "foreground": "#FF9E3D", "fontStyle": "bold" },
-            "odooModule": { "foreground": "#A78BFA", "fontStyle": "bold" },
-            "odooXmlId": { "foreground": "#F0647E", "fontStyle": "bold" },
-            "odooField": { "foreground": "#5FB4F0" },
-            "odooMethod": { "foreground": "#C8E65A" }
+            "odooModel": {
+              "foreground": "#FF9E3D",
+              "fontStyle": "bold"
+            },
+            "odooModule": {
+              "foreground": "#A78BFA",
+              "fontStyle": "bold"
+            },
+            "odooXmlId": {
+              "foreground": "#F0647E",
+              "fontStyle": "bold"
+            },
+            "odooField": {
+              "foreground": "#5FB4F0"
+            },
+            "odooMethod": {
+              "foreground": "#C8E65A"
+            }
           }
         },
         "[Default Dark+]": {
           "rules": {
-            "odooModel": { "foreground": "#FF9E3D", "fontStyle": "bold" },
-            "odooModule": { "foreground": "#A78BFA", "fontStyle": "bold" },
-            "odooXmlId": { "foreground": "#F0647E", "fontStyle": "bold" },
-            "odooField": { "foreground": "#5FB4F0" },
-            "odooMethod": { "foreground": "#C8E65A" }
+            "odooModel": {
+              "foreground": "#FF9E3D",
+              "fontStyle": "bold"
+            },
+            "odooModule": {
+              "foreground": "#A78BFA",
+              "fontStyle": "bold"
+            },
+            "odooXmlId": {
+              "foreground": "#F0647E",
+              "fontStyle": "bold"
+            },
+            "odooField": {
+              "foreground": "#5FB4F0"
+            },
+            "odooMethod": {
+              "foreground": "#C8E65A"
+            }
           }
         },
         "[Default Light Modern]": {
           "rules": {
-            "odooModel": { "foreground": "#C25B00", "fontStyle": "bold" },
-            "odooModule": { "foreground": "#6A3FD0", "fontStyle": "bold" },
-            "odooXmlId": { "foreground": "#CC2A5E", "fontStyle": "bold" },
-            "odooField": { "foreground": "#0B5CAD" },
-            "odooMethod": { "foreground": "#5F7E00", "fontStyle": "italic" }
+            "odooModel": {
+              "foreground": "#C25B00",
+              "fontStyle": "bold"
+            },
+            "odooModule": {
+              "foreground": "#6A3FD0",
+              "fontStyle": "bold"
+            },
+            "odooXmlId": {
+              "foreground": "#CC2A5E",
+              "fontStyle": "bold"
+            },
+            "odooField": {
+              "foreground": "#0B5CAD"
+            },
+            "odooMethod": {
+              "foreground": "#5F7E00",
+              "fontStyle": "italic"
+            }
           }
         },
         "[Default Light+]": {
           "rules": {
-            "odooModel": { "foreground": "#C25B00", "fontStyle": "bold" },
-            "odooModule": { "foreground": "#6A3FD0", "fontStyle": "bold" },
-            "odooXmlId": { "foreground": "#CC2A5E", "fontStyle": "bold" },
-            "odooField": { "foreground": "#0B5CAD" },
-            "odooMethod": { "foreground": "#5F7E00", "fontStyle": "italic" }
+            "odooModel": {
+              "foreground": "#C25B00",
+              "fontStyle": "bold"
+            },
+            "odooModule": {
+              "foreground": "#6A3FD0",
+              "fontStyle": "bold"
+            },
+            "odooXmlId": {
+              "foreground": "#CC2A5E",
+              "fontStyle": "bold"
+            },
+            "odooField": {
+              "foreground": "#0B5CAD"
+            },
+            "odooMethod": {
+              "foreground": "#5F7E00",
+              "fontStyle": "italic"
+            }
           }
         },
         "[Quiet Light]": {
           "rules": {
-            "odooModel": { "foreground": "#C25B00", "fontStyle": "bold" },
-            "odooModule": { "foreground": "#6A3FD0", "fontStyle": "bold" },
-            "odooXmlId": { "foreground": "#CC2A5E", "fontStyle": "bold" },
-            "odooField": { "foreground": "#0B5CAD" },
-            "odooMethod": { "foreground": "#5F7E00", "fontStyle": "italic" }
+            "odooModel": {
+              "foreground": "#C25B00",
+              "fontStyle": "bold"
+            },
+            "odooModule": {
+              "foreground": "#6A3FD0",
+              "fontStyle": "bold"
+            },
+            "odooXmlId": {
+              "foreground": "#CC2A5E",
+              "fontStyle": "bold"
+            },
+            "odooField": {
+              "foreground": "#0B5CAD"
+            },
+            "odooMethod": {
+              "foreground": "#5F7E00",
+              "fontStyle": "italic"
+            }
           }
         },
         "[Solarized Light]": {
           "rules": {
-            "odooModel": { "foreground": "#C25B00", "fontStyle": "bold" },
-            "odooModule": { "foreground": "#6A3FD0", "fontStyle": "bold" },
-            "odooXmlId": { "foreground": "#CC2A5E", "fontStyle": "bold" },
-            "odooField": { "foreground": "#0B5CAD" },
-            "odooMethod": { "foreground": "#5F7E00", "fontStyle": "italic" }
+            "odooModel": {
+              "foreground": "#C25B00",
+              "fontStyle": "bold"
+            },
+            "odooModule": {
+              "foreground": "#6A3FD0",
+              "fontStyle": "bold"
+            },
+            "odooXmlId": {
+              "foreground": "#CC2A5E",
+              "fontStyle": "bold"
+            },
+            "odooField": {
+              "foreground": "#0B5CAD"
+            },
+            "odooMethod": {
+              "foreground": "#5F7E00",
+              "fontStyle": "italic"
+            }
           }
         },
         "[Visual Studio Light]": {
           "rules": {
-            "odooModel": { "foreground": "#C25B00", "fontStyle": "bold" },
-            "odooModule": { "foreground": "#6A3FD0", "fontStyle": "bold" },
-            "odooXmlId": { "foreground": "#CC2A5E", "fontStyle": "bold" },
-            "odooField": { "foreground": "#0B5CAD" },
-            "odooMethod": { "foreground": "#5F7E00", "fontStyle": "italic" }
+            "odooModel": {
+              "foreground": "#C25B00",
+              "fontStyle": "bold"
+            },
+            "odooModule": {
+              "foreground": "#6A3FD0",
+              "fontStyle": "bold"
+            },
+            "odooXmlId": {
+              "foreground": "#CC2A5E",
+              "fontStyle": "bold"
+            },
+            "odooField": {
+              "foreground": "#0B5CAD"
+            },
+            "odooMethod": {
+              "foreground": "#5F7E00",
+              "fontStyle": "italic"
+            }
           }
         }
       }
@@ -419,5 +588,24 @@
     "markdown-it": "^14.3.3",
     "semver": "^7.8.5",
     "vscode-languageclient": "^8.1.0"
-  }
+  },
+  "keywords": [
+    "odoo",
+    "openerp",
+    "language server",
+    "rename",
+    "xml",
+    "xpath",
+    "python",
+    "autocomplete",
+    "owl"
+  ],
+  "galleryBanner": {
+    "color": "#2d1d3a",
+    "theme": "dark"
+  },
+  "bugs": {
+    "url": "https://github.com/winartodev/odoo-vscode/issues"
+  },
+  "homepage": "https://github.com/winartodev/odoo-vscode#readme"
 }
