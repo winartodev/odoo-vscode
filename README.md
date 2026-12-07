@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/winartodev/odoo-vscode/main/images/banner.png" alt="Odoo Enhance">
+  <img src="https://raw.githubusercontent.com/winartodev/odoo-vscode/winarto/odoo-enhance/images/banner.png" alt="Odoo Enhance">
 </p>
 
 <h4 align="center">A language server that reads your Odoo project the way Odoo does: Python, XML, CSV and JS as one graph.</h4>
